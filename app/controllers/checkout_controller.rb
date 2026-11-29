@@ -300,6 +300,7 @@ class CheckoutController < ApplicationController
     end
 
     begin
+      Stripe.api_key = StripeConfig.secret_key
       session = Stripe::Checkout::Session.create(
         line_items: line_items,
         mode: "payment",
@@ -348,6 +349,7 @@ class CheckoutController < ApplicationController
     end
 
     begin
+      Stripe.api_key = StripeConfig.secret_key
       stripe_session = Stripe::Checkout::Session.retrieve(session_id)
 
       if stripe_session.payment_status == "paid"

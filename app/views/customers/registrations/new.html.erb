@@ -147,7 +147,7 @@
 
     <div class="mt-6 pt-6 border-t border-stone-100 text-center text-xs text-stone-500">
       Already registered with us?
-      <%= link_to "Sign In to Your Member Account →", customer_login_path, class: "font-bold text-brand-primary hover:underline ml-1" %>
+      <%= link_to "Sign In to Your Member Account →", customer_login_path, target: "_self", data: { turbo: false }, class: "font-bold text-brand-primary hover:underline ml-1" %>
     </div>
   </div>
 </div>

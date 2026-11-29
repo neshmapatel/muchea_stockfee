@@ -172,14 +172,14 @@
           <!-- Member Auth Buttons (only shown when member price gating is enabled or customer is signed in) -->
           <% if customer_signed_in? %>
             <div class="flex items-center gap-1.5">
-              <%= link_to customer_dashboard_path, class: "flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border #{customer_approved? ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-amber-50 text-amber-900 border-amber-300'}" do %>
+              <%= link_to customer_dashboard_path, target: "_self", data: { turbo: false }, class: "flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border #{customer_approved? ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-amber-50 text-amber-900 border-amber-300'}" do %>
                 <span><%= customer_approved? ? "👤 #{current_customer.first_name}" : "⏳ #{current_customer.first_name} (Pending)" %></span>
               <% end %>
               <%= button_to "Sign Out", customer_logout_path, method: :delete, class: "text-[11px] text-stone-500 hover:text-stone-900 font-semibold cursor-pointer hidden md:inline" %>
             </div>
           <% elsif ApplicationController.price_gating_enabled? %>
-            <%= link_to "Member Login", customer_login_path, class: "hidden sm:inline-block text-xs font-semibold text-stone-700 hover:text-stone-950 px-2.5 py-1.5 rounded-lg transition" %>
-            <%= link_to "Activate Account", customer_register_path, class: "text-xs font-bold bg-brand-primary/10 hover:bg-brand-primary text-brand-primary hover:text-white border border-brand-primary/30 px-3 py-1.5 rounded-lg transition whitespace-nowrap" %>
+            <%= link_to "Member Login", customer_login_path, target: "_self", data: { turbo: false }, class: "hidden sm:inline-block text-xs font-semibold text-stone-700 hover:text-stone-950 px-2.5 py-1.5 rounded-lg transition" %>
+            <%= link_to "Activate Account", customer_register_path, target: "_self", data: { turbo: false }, class: "text-xs font-bold bg-brand-primary/10 hover:bg-brand-primary text-brand-primary hover:text-white border border-brand-primary/30 px-3 py-1.5 rounded-lg transition whitespace-nowrap" %>
           <% end %>
 
           <%= link_to tracking_lookup_path, class: "hidden xl:flex items-center gap-1.5 text-xs font-semibold text-stone-700 hover:text-stone-950 bg-stone-100 hover:bg-stone-200 px-3 py-2 rounded-lg transition" do %>

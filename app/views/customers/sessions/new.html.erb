@@ -43,7 +43,7 @@
       <p class="text-stone-500">
         Don't have an account yet?
       </p>
-      <%= link_to "Register & Activate Account to View Prices →", customer_register_path, class: "inline-block font-bold text-brand-primary hover:underline" %>
+      <%= link_to "Register & Activate Account to View Prices →", customer_register_path, target: "_self", data: { turbo: false }, class: "inline-block font-bold text-brand-primary hover:underline" %>
     </div>
   </div>
 </div>

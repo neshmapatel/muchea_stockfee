@@ -145,7 +145,7 @@
                   <% if can_view_prices? %>
                     <%= link_to (product.coming_soon? ? "Preview Specs" : "Select Size & Buy"), product_path(product), class: "flex-1 py-2 text-center text-xs font-bold #{product.coming_soon? ? 'bg-stone-700 hover:bg-stone-800' : 'bg-brand-dark hover:bg-brand-primary'} text-white rounded-lg transition shadow-xs" %>
                   <% else %>
-                    <%= link_to (product.coming_soon? ? "Preview Specs" : "Activate Account to View Prices →"), (product.coming_soon? ? product_path(product) : customer_register_path), class: "flex-1 py-2 text-center text-xs font-bold #{product.coming_soon? ? 'bg-stone-700 text-white' : 'bg-brand-primary hover:bg-brand-primary-hover text-white'} rounded-lg transition shadow-xs" %>
+                    <%= link_to (product.coming_soon? ? "Preview Specs" : "Activate Account to View Prices →"), (product.coming_soon? ? product_path(product) : customer_register_path), target: "_self", data: { turbo: false }, class: "flex-1 py-2 text-center text-xs font-bold #{product.coming_soon? ? 'bg-stone-700 text-white' : 'bg-brand-primary hover:bg-brand-primary-hover text-white'} rounded-lg transition shadow-xs" %>
                   <% end %>
                 </div>
               </div>

@@ -16,10 +16,14 @@ class CartController < ApplicationController
   end
 
   def update_item
-    variant = ProductVariant.find(params[:variant_id])
-    quantity = params[:quantity].to_i
+    if params[:variant_id].present?
+      variant = ProductVariant.find_by(id: params[:variant_id])
+      if variant
+        quantity = params[:quantity].to_i
+        current_cart.update_item(variant.id, quantity)
+      end
+    end
 
-    current_cart.update_item(variant.id, quantity)
     if params[:fulfillment_type].present?
       current_cart.fulfillment_type = params[:fulfillment_type]
     end

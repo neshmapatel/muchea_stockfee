@@ -79,6 +79,12 @@ class StorefrontFlowTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "updating cart with fulfillment and postcode does not fail when variant_id is missing" do
+    sign_in_customer("bruce@wa-pastoral.com.au")
+    patch update_cart_path, params: { fulfillment_type: "delivery", postcode: "6501" }
+    assert_redirected_to cart_path
+  end
+
   test "complete cart, checkout, inventory deduction, and tax invoice flow" do
     sign_in_customer("bruce@wa-pastoral.com.au")
     variant = ProductVariant.find_by!(sku: "HYG-BAL-20KG")

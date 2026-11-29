@@ -241,7 +241,7 @@ class CheckoutController < ApplicationController
 
     # Real Stripe Checkout Session Creation
     unless StripeConfig.configured?
-      flash.now[:alert] = "Secure payment processing is currently being configured. Please contact our warehouse on (08) 9571 8840 or try again shortly."
+      flash.now[:alert] = "Secure payment processing is currently being configured. Please contact our warehouse on 0430 110 411 or try again shortly."
       @order = Order.new(
         customer_name: customer_name,
         customer_email: customer_email,

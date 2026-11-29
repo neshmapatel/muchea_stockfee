@@ -20,7 +20,7 @@ module Customers
         if customer.pending?
           redirect_to customer_dashboard_path, notice: "Signed in. Your account is currently pending approval by our shed management."
         elsif customer.rejected?
-          redirect_to customer_dashboard_path, alert: "Your account request was declined. Please call our shed on (08) 9571 8840."
+          redirect_to customer_dashboard_path, alert: "Your account request was declined. Please call our shed on 0430 110 411."
         else
           redirect_to target, notice: "Welcome back, #{customer.first_name}! Live product pricing and ordering are unlocked."
         end

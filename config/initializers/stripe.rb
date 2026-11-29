@@ -22,15 +22,31 @@ Stripe.api_key = secret_key
 
 module StripeConfig
   def self.publishable_key
-    Rails.configuration.stripe[:publishable_key]
+    (
+      ENV["STRIPE_PUBLISHABLE_KEY"].presence ||
+      ENV["STRIPE_PUBLIC_KEY"].presence ||
+      ENV["STRIPE_PUBLISHABLE"].presence ||
+      Rails.configuration.stripe[:publishable_key].presence ||
+      Rails.application.credentials.dig(:stripe, :publishable_key).presence
+    )&.strip
   end
 
   def self.secret_key
-    Rails.configuration.stripe[:secret_key]
+    (
+      ENV["STRIPE_SECRET_KEY"].presence ||
+      ENV["STRIPE_SECRET"].presence ||
+      ENV["STRIPE_API_KEY"].presence ||
+      Rails.configuration.stripe[:secret_key].presence ||
+      Rails.application.credentials.dig(:stripe, :secret_key).presence
+    )&.strip
   end
 
   def self.webhook_secret
-    Rails.configuration.stripe[:webhook_secret]
+    (
+      ENV["STRIPE_WEBHOOK_SECRET"].presence ||
+      Rails.configuration.stripe[:webhook_secret].presence ||
+      Rails.application.credentials.dig(:stripe, :webhook_secret).presence
+    )&.strip
   end
 
   def self.configured?

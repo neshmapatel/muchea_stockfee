@@ -168,7 +168,7 @@
             <% if can_view_prices? %>
               <%= link_to "Select Size & Order", product_path(product), class: "block w-full py-2.5 text-center text-xs font-bold bg-brand-dark hover:bg-brand-primary text-white rounded-lg transition shadow-xs" %>
             <% else %>
-              <%= link_to "Activate Account to View Prices →", customer_register_path, class: "block w-full py-2.5 text-center text-xs font-bold bg-brand-primary hover:bg-brand-primary-hover text-white rounded-lg transition shadow-xs" %>
+              <%= link_to "Activate Account to View Prices →", customer_register_path, target: "_self", data: { turbo: false }, class: "block w-full py-2.5 text-center text-xs font-bold bg-brand-primary hover:bg-brand-primary-hover text-white rounded-lg transition shadow-xs" %>
             <% end %>
           </div>
         </div>

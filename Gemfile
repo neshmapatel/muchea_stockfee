@@ -65,6 +65,6 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "stripe", "~> 21.1"
+gem "stripe", "~> 22.0"
 
 gem "dotenv-rails", "~> 3.2", groups: [:development, :test]
